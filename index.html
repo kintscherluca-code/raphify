@@ -3,111 +3,51 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raphify – Deine Musik</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raphify – Music for Everyone</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#080808;color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-.sidebar{
- position:fixed;left:0;top:0;bottom:95px;
- width:235px;background:#111;
- padding:25px 18px;
- border-right:1px solid #252525;
-}
-.logo{font-size:29px;font-weight:bold;color:#1ed760;margin-bottom:40px}
-.nav button{
- display:block;width:100%;text-align:left;
- background:none;color:#aaa;border:0;
- padding:15px;font-size:15px;cursor:pointer;
- border-radius:9px;transition:.25s;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;bottom:90px;width:230px;background:#111;padding:25px 18px}
+.logo{font-size:30px;font-weight:bold;color:#1ed760;margin-bottom:40px}
+.nav button{display:block;width:100%;padding:15px;background:none;border:0;color:#aaa;text-align:left;font-size:15px;cursor:pointer;border-radius:8px}
 .nav button:hover{background:#242424;color:#1ed760}
-.main{
- margin-left:235px;padding:35px;
- padding-bottom:125px;
-}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:35px;
-}
-.search{
- background:#202020;border:1px solid #333;
- border-radius:30px;padding:13px 20px;
- color:white;width:min(380px,65%);
- outline:none;
-}
-h1{font-size:30px;margin-bottom:20px}
-h2{font-size:21px;margin:35px 0 18px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
- gap:20px;
-}
-.card{
- background:#171717;padding:15px;
- border-radius:13px;cursor:pointer;
- transition:.3s;animation:appear .5s ease;
-}
+.main{margin-left:230px;padding:30px;padding-bottom:120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.search{width:55%;padding:15px 20px;border-radius:30px;border:1px solid #333;background:#202020;color:white;outline:none}
+.search:focus{border-color:#1ed760}
+h1{font-size:30px}
+h2{margin-top:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.card{background:#171717;padding:13px;border-radius:12px;transition:.25s;cursor:pointer;animation:fade .4s}
 .card:hover{background:#292929;transform:translateY(-5px)}
-.card img{
- width:100%;aspect-ratio:1;object-fit:cover;
- border-radius:9px;margin-bottom:12px;
-}
-.card h3{font-size:15px;margin-bottom:6px}
-.card p{font-size:12px;color:#aaa}
-.play{
- background:#1ed760;color:black;border:0;
- border-radius:50%;width:43px;height:43px;
- font-size:19px;cursor:pointer;margin-top:12px;
-}
-.player{
- position:fixed;bottom:0;left:0;right:0;
- height:95px;background:#151515;
- border-top:1px solid #303030;
- display:flex;align-items:center;
- justify-content:space-between;padding:15px 25px;
- z-index:5;
-}
-.track{display:flex;align-items:center;gap:12px;width:25%}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.card h3{font-size:15px;margin-bottom:5px}
+.card p{color:#aaa;font-size:12px}
+.card button{background:#1ed760;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.player{position:fixed;bottom:0;left:0;right:0;height:90px;background:#151515;border-top:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:15px 25px;z-index:5}
+.track{display:flex;align-items:center;gap:12px;width:30%}
 .track img{width:55px;height:55px;object-fit:cover;border-radius:6px}
-.track p{font-size:13px;color:#aaa;margin-top:5px}
-.controls{display:flex;align-items:center;gap:17px}
-.controls button{
- border:0;background:none;color:white;
- font-size:23px;cursor:pointer;
-}
-.controls .mainplay{
- background:#1ed760;color:black;
- width:42px;height:42px;border-radius:50%;
-}
-.progress{width:35%;display:flex;align-items:center;gap:10px}
-input[type=range]{accent-color:#1ed760;cursor:pointer}
+.track p{font-size:12px;color:#aaa}
+.controls{display:flex;align-items:center;gap:20px}
+.controls button{background:none;color:white;border:0;font-size:23px;cursor:pointer}
+.controls .play{background:#1ed760;color:black;border-radius:50%;width:42px;height:42px}
+.progress{width:30%;display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:#1ed760;min-width:0}
 #seek{width:100%}
-#volume{width:90px}
-.empty{color:#999;margin:20px 0}
-@keyframes appear{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
+.message{color:#aaa;padding:20px 0}
+.back{background:#222;color:white;border:0;padding:10px 18px;border-radius:20px;cursor:pointer}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){
- .sidebar{width:65px;padding:15px 5px}
- .logo{font-size:0}
- .logo:first-letter{font-size:25px}
- .nav button{font-size:0;text-align:center;padding:15px 3px}
- .main{margin-left:65px;padding:20px 12px 120px}
- .top{gap:10px}
- .player{height:100px;padding:10px}
- .track{width:36%}
- .track img{width:40px;height:40px}
- .track p{font-size:10px}
- .progress{display:none}
- .controls{gap:10px}
- #volume{display:none}
+.sidebar{width:65px;padding:15px 5px}
+.logo{font-size:0}.logo:first-letter{font-size:25px}
+.nav button{font-size:0;text-align:center;padding:15px 3px}
+.main{margin-left:65px;padding:18px 12px 120px}
+.top{flex-wrap:wrap}.search{width:100%}
+.player{padding:10px}
+.track{width:38%}.track img{width:40px;height:40px}
+.controls{gap:10px}.progress{display:none}
 }
 </style>
 </head>
@@ -115,186 +55,192 @@ input[type=range]{accent-color:#1ed760;cursor:pointer}
 <body>
 
 <aside class="sidebar">
- <div class="logo">Raphify</div>
- <div class="nav">
-  <button onclick="showHome()">⌂ Startseite</button>
-  <button onclick="showSearch()">⌕ Suchen</button>
-  <button onclick="showFavorites()">♥ Favoriten</button>
-  <button onclick="showPlaylists()">♫ Playlists</button>
- </div>
+<div class="logo">Raphify</div>
+<div class="nav">
+<button onclick="home()">⌂ Startseite</button>
+<button onclick="focusSearch()">⌕ Suchen</button>
+<button onclick="favoritesPage()">♥ Favoriten</button>
+<button onclick="playlistPage()">♫ Playlists</button>
+</div>
 </aside>
 
 <main class="main">
- <div class="top">
-  <h1>Deine Musik.</h1>
-  <input class="search" id="search"
-   placeholder="Songs und Künstler suchen..."
-   oninput="searchSongs()">
- </div>
-
- <section id="content">
-  <h1>Willkommen bei Raphify</h1>
-  <p style="color:#aaa">Deine Musik. Dein Sound. Deine Welt.</p>
-
-  <h2>Entdecke Musik</h2>
-  <div class="grid" id="songs"></div>
- </section>
+<div class="top">
+<h1>Raphify 🎧</h1>
+<input class="search" id="search" placeholder="Songs, Künstler und Alben suchen..." onkeydown="if(event.key==='Enter')searchMusic()">
+</div>
+<div id="content">
+<h2>Willkommen bei Raphify</h2>
+<p style="color:#aaa">Entdecke Musik aus aller Welt.</p>
+<h2>Beliebte Künstler entdecken</h2>
+<div class="grid" id="artists"></div>
+<h2>Alben entdecken</h2>
+<div class="grid" id="albums"></div>
+</div>
 </main>
 
 <div class="player">
- <div class="track">
-  <img id="cover" src="https://placehold.co/100x100/222/fff?text=Music">
-  <div>
-   <strong id="title">Noch kein Song</strong>
-   <p id="artist">Wähle deine Musik</p>
-  </div>
- </div>
-
- <div class="controls">
-  <button onclick="previous()">⏮</button>
-  <button class="mainplay" id="playbtn" onclick="togglePlay()">▶</button>
-  <button onclick="next()">⏭</button>
- </div>
-
- <div class="progress">
-  <span id="current">0:00</span>
-  <input type="range" id="seek" value="0" min="0" max="100">
-  <span id="duration">0:00</span>
-  <input type="range" id="volume" min="0" max="1" step=".01" value=".7">
- </div>
+<div class="track">
+<img id="cover" src="https://placehold.co/100x100/222/fff?text=Music">
+<div><strong id="songTitle">Noch kein Song</strong><p id="songArtist">Raphify Player</p></div>
+</div>
+<div class="controls">
+<button onclick="previous()">⏮</button>
+<button class="play" id="playButton" onclick="togglePlay()">▶</button>
+<button onclick="next()">⏭</button>
+</div>
+<div class="progress">
+<span id="time">0:00</span>
+<input id="seek" type="range" min="0" max="100" value="0">
+</div>
 </div>
 
 <audio id="audio"></audio>
 
 <script>
+const API="https://musicbrainz.org/ws/2";
 const audio=document.getElementById("audio");
-const songsElement=document.getElementById("songs");
-const favorites=JSON.parse(localStorage.getItem("raphifyFavorites")||"[]");
+let songs=[],current=0;
+let favorites=JSON.parse(localStorage.getItem("raphifyFav")||"[]");
+let playlists=JSON.parse(localStorage.getItem("raphifyLists")||"[]");
 
-let songs=[];
-let currentIndex=-1;
+const coverFallback="https://placehold.co/400x400/202020/1ed760?text=Raphify";
 
-const demo=[
- {
-  title:"Electronic Vibes",
-  artist:"Raphify Radio",
-  cover:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400",
-  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
- },
- {
-  title:"Night Drive",
-  artist:"Raphify Radio",
-  cover:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400",
-  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
- },
- {
-  title:"Deep Atmosphere",
-  artist:"Raphify Radio",
-  cover:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400",
-  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
- }
-];
+async function request(url){
+const response=await fetch(url);
+if(!response.ok)throw Error("Datenbank nicht erreichbar");
+return response.json();
+}
 
-songs=demo;
-render(songs);
-
-function render(list){
- songsElement.innerHTML="";
- if(!list.length){
-  songsElement.innerHTML='<p class="empty">Keine Songs gefunden.</p>';
-  return;
- }
- list.forEach(song=>{
-  const index=songs.indexOf(song);
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <img src="${song.cover}" alt="">
-   <h3>${escapeHTML(song.title)}</h3>
-   <p>${escapeHTML(song.artist)}</p>
-   <button class="play">▶</button>`;
-  card.querySelector("button").onclick=()=>playSong(index);
-  songsElement.appendChild(card);
- });
+function artistCard(a){
+return `<div class="card" onclick="artistPage('${a.id}')">
+<img src="${coverFallback}">
+<h3>${escapeHTML(a.name)}</h3>
+<p>${escapeHTML(a.country||"Künstler")}</p>
+</div>`;
 }
 
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function playSong(index){
- if(index<0)return;
- currentIndex=index;
- const song=songs[index];
- audio.src=song.url;
- document.getElementById("cover").src=song.cover;
- document.getElementById("title").textContent=song.title;
- document.getElementById("artist").textContent=song.artist;
- audio.play().then(updateButton).catch(()=>alert("Dieser Song konnte nicht gestartet werden."));
+async function home(){
+document.getElementById("content").innerHTML=`
+<h2>Beliebte Künstler entdecken</h2><div class="grid" id="artists"></div>
+<h2>Alben entdecken</h2><div class="grid" id="albums"></div>`;
+try{
+const a=await request(API+"/artist/?query=tag:pop&limit=20&fmt=json");
+document.getElementById("artists").innerHTML=a.artists.map(artistCard).join("");
+const b=await request(API+"/release/?query=primarytype:album&limit=20&fmt=json");
+document.getElementById("albums").innerHTML=b.releases.map(albumCard).join("");
+}catch(e){document.getElementById("content").innerHTML="<p class='message'>Musikdaten konnten nicht geladen werden. Bitte versuche es später erneut.</p>";}
+}
+
+function albumCard(a){
+return `<div class="card" onclick="albumPage('${a.id}')">
+<img src="${coverFallback}">
+<h3>${escapeHTML(a.title)}</h3>
+<p>${escapeHTML(a['artist-credit']?.map(x=>x.name).join(", ")||"Unbekannter Künstler")}</p>
+</div>`;
+}
+
+function focusSearch(){document.getElementById("search").focus();}
+
+async function searchMusic(){
+const q=document.getElementById("search").value.trim();
+if(!q)return;
+document.getElementById("content").innerHTML="<p class='message'>Suche läuft ...</p>";
+try{
+const [a,b,r]=await Promise.all([
+request(API+"/artist/?query="+encodeURIComponent(q)+"&limit=15&fmt=json"),
+request(API+"/release/?query="+encodeURIComponent(q)+"&limit=15&fmt=json"),
+request(API+"/recording/?query="+encodeURIComponent(q)+"&limit=25&fmt=json")
+]);
+document.getElementById("content").innerHTML=`
+<h2>Künstler</h2><div class="grid">${a.artists.map(artistCard).join("")}</div>
+<h2>Alben</h2><div class="grid">${b.releases.map(albumCard).join("")}</div>
+<h2>Songs</h2><div class="grid">${r.recordings.map(songCard).join("")}</div>`;
+}catch(e){document.getElementById("content").innerHTML="<p class='message'>Suche momentan nicht verfügbar.</p>";}
+}
+
+function songCard(s){
+return `<div class="card">
+<img src="${coverFallback}">
+<h3>${escapeHTML(s.title)}</h3>
+<p>${escapeHTML(s['artist-credit']?.map(x=>x.name).join(", ")||"Unbekannt")}</p>
+<button onclick="findPreview('${s.id}')">▶</button>
+<button onclick="addFavorite('${escapeHTML(s.id)}')">♥</button>
+</div>`;
+}
+
+async function artistPage(id){
+document.getElementById("content").innerHTML="<p class='message'>Künstler wird geladen ...</p>";
+try{
+const data=await request(API+"/artist/"+id+"?inc=releases&fmt=json");
+document.getElementById("content").innerHTML=`
+<button class="back" onclick="home()">← Zurück</button>
+<h1>${escapeHTML(data.name)}</h1>
+<p class="message">${escapeHTML(data.country||"International")} · ${escapeHTML(data.type||"Künstler")}</p>
+<h2>Veröffentlichungen</h2>
+<div class="grid">${(data.releases||[]).slice(0,30).map(albumCard).join("")}</div>`;
+}catch(e){alert("Künstler konnte nicht geladen werden.");}
+}
+
+async function albumPage(id){
+document.getElementById("content").innerHTML="<p class='message'>Album wird geladen ...</p>";
+try{
+const data=await request(API+"/release/"+id+"?inc=recordings+artist-credits&fmt=json");
+document.getElementById("content").innerHTML=`
+<button class="back" onclick="home()">← Zurück</button>
+<h1>${escapeHTML(data.title)}</h1>
+<p class="message">${escapeHTML(data["artist-credit"]?.map(x=>x.name).join(", ")||"Unbekannt")}</p>
+<h2>Songs</h2>
+<div class="grid">${data.media?.flatMap(m=>m.tracks||[]).map(t=>songCard({title:t.title,id:t.id,"artist-credit":data["artist-credit"]})).join("")||"Keine Titel gefunden"}</div>`;
+}catch(e){alert("Album konnte nicht geladen werden.");}
+}
+
+async function findPreview(id){
+alert("MusicBrainz stellt Musikdaten bereit, aber keine Audiodateien. Für die Wiedergabe benötigen wir eine lizenzierte Musikquelle. Dieser Song ist hier noch nicht direkt abspielbar.");
+}
+
+function addFavorite(id){
+if(!favorites.includes(id))favorites.push(id);
+localStorage.setItem("raphifyFav",JSON.stringify(favorites));
+alert("Zu Favoriten hinzugefügt!");
+}
+
+function favoritesPage(){
+document.getElementById("content").innerHTML="<h2>♥ Deine Favoriten</h2><p class='message'>Gespeicherte Songs: "+favorites.length+"</p>";
+}
+
+function playlistPage(){
+let name=prompt("Wie soll deine Playlist heißen?");
+if(name){
+playlists.push({name});
+localStorage.setItem("raphifyLists",JSON.stringify(playlists));
+document.getElementById("content").innerHTML="<h2>♫ Deine Playlists</h2>"+playlists.map(p=>"<p>"+escapeHTML(p.name)+"</p>").join("");
+}
 }
 
 function togglePlay(){
- if(!audio.src)return;
- if(audio.paused)audio.play();
- else audio.pause();
- updateButton();
+if(!audio.src)return alert("Wähle zuerst einen abspielbaren Song.");
+if(audio.paused)audio.play();else audio.pause();
 }
-function updateButton(){
- document.getElementById("playbtn").textContent=audio.paused?"▶":"Ⅱ";
-}
-function next(){
- if(songs.length)playSong((currentIndex+1)%songs.length);
-}
-function previous(){
- if(songs.length)playSong((currentIndex-1+songs.length)%songs.length);
-}
+function updateButton(){document.getElementById("playButton").textContent=audio.paused?"▶":"Ⅱ";}
 audio.onplay=updateButton;
 audio.onpause=updateButton;
-
 audio.ontimeupdate=()=>{
- if(audio.duration){
-  document.getElementById("seek").value=audio.currentTime/audio.duration*100;
-  document.getElementById("current").textContent=format(audio.currentTime);
-  document.getElementById("duration").textContent=format(audio.duration);
- }
+document.getElementById("seek").value=audio.duration?audio.currentTime/audio.duration*100:0;
+document.getElementById("time").textContent=format(audio.currentTime);
 };
-audio.onended=next;
 document.getElementById("seek").oninput=e=>{
- if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
+if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
 };
-document.getElementById("volume").oninput=e=>audio.volume=e.target.value;
-audio.volume=.7;
+function format(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");}
+function previous(){}
+function next(){}
 
-function format(t){
- if(!isFinite(t))return "0:00";
- return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-}
-
-function searchSongs(){
- const q=document.getElementById("search").value.toLowerCase();
- render(songs.filter(s=>(s.title+" "+s.artist).toLowerCase().includes(q)));
-}
-function showHome(){
- document.getElementById("search").value="";
- render(songs);
-}
-function showSearch(){
- document.getElementById("search").focus();
-}
-function showFavorites(){
- render(songs.filter(s=>favorites.includes(s.title)));
-}
-function showPlaylists(){
- const name=prompt("Wie soll deine Playlist heißen?");
- if(name){
-  let playlists=JSON.parse(localStorage.getItem("raphifyPlaylists")||"[]");
-  playlists.push(name);
-  localStorage.setItem("raphifyPlaylists",JSON.stringify(playlists));
-  alert("Playlist erstellt: "+name);
- }
-}
+home();
 </script>
 </body>
 </html>
