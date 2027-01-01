@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raphify – Deine Musik</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080808;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:95px;
+ width:235px;background:#111;
+ padding:25px 18px;
+ border-right:1px solid #252525;
+}
+.logo{font-size:29px;font-weight:bold;color:#1ed760;margin-bottom:40px}
+.nav button{
+ display:block;width:100%;text-align:left;
+ background:none;color:#aaa;border:0;
+ padding:15px;font-size:15px;cursor:pointer;
+ border-radius:9px;transition:.25s;
+}
+.nav button:hover{background:#242424;color:#1ed760}
+.main{
+ margin-left:235px;padding:35px;
+ padding-bottom:125px;
+}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:35px;
+}
+.search{
+ background:#202020;border:1px solid #333;
+ border-radius:30px;padding:13px 20px;
+ color:white;width:min(380px,65%);
+ outline:none;
+}
+h1{font-size:30px;margin-bottom:20px}
+h2{font-size:21px;margin:35px 0 18px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+ gap:20px;
+}
+.card{
+ background:#171717;padding:15px;
+ border-radius:13px;cursor:pointer;
+ transition:.3s;animation:appear .5s ease;
+}
+.card:hover{background:#292929;transform:translateY(-5px)}
+.card img{
+ width:100%;aspect-ratio:1;object-fit:cover;
+ border-radius:9px;margin-bottom:12px;
+}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#aaa}
+.play{
+ background:#1ed760;color:black;border:0;
+ border-radius:50%;width:43px;height:43px;
+ font-size:19px;cursor:pointer;margin-top:12px;
+}
+.player{
+ position:fixed;bottom:0;left:0;right:0;
+ height:95px;background:#151515;
+ border-top:1px solid #303030;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:15px 25px;
+ z-index:5;
+}
+.track{display:flex;align-items:center;gap:12px;width:25%}
+.track img{width:55px;height:55px;object-fit:cover;border-radius:6px}
+.track p{font-size:13px;color:#aaa;margin-top:5px}
+.controls{display:flex;align-items:center;gap:17px}
+.controls button{
+ border:0;background:none;color:white;
+ font-size:23px;cursor:pointer;
+}
+.controls .mainplay{
+ background:#1ed760;color:black;
+ width:42px;height:42px;border-radius:50%;
+}
+.progress{width:35%;display:flex;align-items:center;gap:10px}
+input[type=range]{accent-color:#1ed760;cursor:pointer}
+#seek{width:100%}
+#volume{width:90px}
+.empty{color:#999;margin:20px 0}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:15px 5px}
+ .logo{font-size:0}
+ .logo:first-letter{font-size:25px}
+ .nav button{font-size:0;text-align:center;padding:15px 3px}
+ .main{margin-left:65px;padding:20px 12px 120px}
+ .top{gap:10px}
+ .player{height:100px;padding:10px}
+ .track{width:36%}
+ .track img{width:40px;height:40px}
+ .track p{font-size:10px}
+ .progress{display:none}
+ .controls{gap:10px}
+ #volume{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Raphify</div>
+ <div class="nav">
+  <button onclick="showHome()">⌂ Startseite</button>
+  <button onclick="showSearch()">⌕ Suchen</button>
+  <button onclick="showFavorites()">♥ Favoriten</button>
+  <button onclick="showPlaylists()">♫ Playlists</button>
+ </div>
+</aside>
+
+<main class="main">
+ <div class="top">
+  <h1>Deine Musik.</h1>
+  <input class="search" id="search"
+   placeholder="Songs und Künstler suchen..."
+   oninput="searchSongs()">
+ </div>
+
+ <section id="content">
+  <h1>Willkommen bei Raphify</h1>
+  <p style="color:#aaa">Deine Musik. Dein Sound. Deine Welt.</p>
+
+  <h2>Entdecke Musik</h2>
+  <div class="grid" id="songs"></div>
+ </section>
+</main>
+
+<div class="player">
+ <div class="track">
+  <img id="cover" src="https://placehold.co/100x100/222/fff?text=Music">
+  <div>
+   <strong id="title">Noch kein Song</strong>
+   <p id="artist">Wähle deine Musik</p>
+  </div>
+ </div>
+
+ <div class="controls">
+  <button onclick="previous()">⏮</button>
+  <button class="mainplay" id="playbtn" onclick="togglePlay()">▶</button>
+  <button onclick="next()">⏭</button>
+ </div>
+
+ <div class="progress">
+  <span id="current">0:00</span>
+  <input type="range" id="seek" value="0" min="0" max="100">
+  <span id="duration">0:00</span>
+  <input type="range" id="volume" min="0" max="1" step=".01" value=".7">
+ </div>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio=document.getElementById("audio");
+const songsElement=document.getElementById("songs");
+const favorites=JSON.parse(localStorage.getItem("raphifyFavorites")||"[]");
+
+let songs=[];
+let currentIndex=-1;
+
+const demo=[
+ {
+  title:"Electronic Vibes",
+  artist:"Raphify Radio",
+  cover:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400",
+  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+ },
+ {
+  title:"Night Drive",
+  artist:"Raphify Radio",
+  cover:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400",
+  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+ },
+ {
+  title:"Deep Atmosphere",
+  artist:"Raphify Radio",
+  cover:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400",
+  url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+ }
+];
+
+songs=demo;
+render(songs);
+
+function render(list){
+ songsElement.innerHTML="";
+ if(!list.length){
+  songsElement.innerHTML='<p class="empty">Keine Songs gefunden.</p>';
+  return;
+ }
+ list.forEach(song=>{
+  const index=songs.indexOf(song);
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <img src="${song.cover}" alt="">
+   <h3>${escapeHTML(song.title)}</h3>
+   <p>${escapeHTML(song.artist)}</p>
+   <button class="play">▶</button>`;
+  card.querySelector("button").onclick=()=>playSong(index);
+  songsElement.appendChild(card);
+ });
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function playSong(index){
+ if(index<0)return;
+ currentIndex=index;
+ const song=songs[index];
+ audio.src=song.url;
+ document.getElementById("cover").src=song.cover;
+ document.getElementById("title").textContent=song.title;
+ document.getElementById("artist").textContent=song.artist;
+ audio.play().then(updateButton).catch(()=>alert("Dieser Song konnte nicht gestartet werden."));
+}
+
+function togglePlay(){
+ if(!audio.src)return;
+ if(audio.paused)audio.play();
+ else audio.pause();
+ updateButton();
+}
+function updateButton(){
+ document.getElementById("playbtn").textContent=audio.paused?"▶":"Ⅱ";
+}
+function next(){
+ if(songs.length)playSong((currentIndex+1)%songs.length);
+}
+function previous(){
+ if(songs.length)playSong((currentIndex-1+songs.length)%songs.length);
+}
+audio.onplay=updateButton;
+audio.onpause=updateButton;
+
+audio.ontimeupdate=()=>{
+ if(audio.duration){
+  document.getElementById("seek").value=audio.currentTime/audio.duration*100;
+  document.getElementById("current").textContent=format(audio.currentTime);
+  document.getElementById("duration").textContent=format(audio.duration);
+ }
+};
+audio.onended=next;
+document.getElementById("seek").oninput=e=>{
+ if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
+};
+document.getElementById("volume").oninput=e=>audio.volume=e.target.value;
+audio.volume=.7;
+
+function format(t){
+ if(!isFinite(t))return "0:00";
+ return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+}
+
+function searchSongs(){
+ const q=document.getElementById("search").value.toLowerCase();
+ render(songs.filter(s=>(s.title+" "+s.artist).toLowerCase().includes(q)));
+}
+function showHome(){
+ document.getElementById("search").value="";
+ render(songs);
+}
+function showSearch(){
+ document.getElementById("search").focus();
+}
+function showFavorites(){
+ render(songs.filter(s=>favorites.includes(s.title)));
+}
+function showPlaylists(){
+ const name=prompt("Wie soll deine Playlist heißen?");
+ if(name){
+  let playlists=JSON.parse(localStorage.getItem("raphifyPlaylists")||"[]");
+  playlists.push(name);
+  localStorage.setItem("raphifyPlaylists",JSON.stringify(playlists));
+  alert("Playlist erstellt: "+name);
+ }
+}
+</script>
+</body>
+</html>
