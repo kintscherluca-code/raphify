@@ -63,16 +63,10 @@ body:after{
  to{opacity:1;transform:translateY(0)}
 }
 
-/* RAPHIFY RAINBOW LOGO */
-#sidebarLogo{
- display:inline-block !important;
- width:max-content;
- font-size:32px !important;
- font-weight:1000 !important;
- letter-spacing:-1.6px;
- padding:5px 13px 40px;
- color:transparent !important;
- -webkit-text-fill-color:transparent !important;
+/* RAINBOW FÜR RAPHIFY UND OWNER */
+#sidebarLogo,
+.owner-text{
+ display:inline-block;
  background-image:linear-gradient(
   90deg,
   #ff3030,
@@ -84,21 +78,36 @@ body:after{
   #e94dff,
   #ff3030,
   #ff9a30
- ) !important;
- background-size:400% 100% !important;
+ );
+ background-size:400% 100%;
  background-position:0% 50%;
- -webkit-background-clip:text !important;
- background-clip:text !important;
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent !important;
+ -webkit-text-fill-color:transparent !important;
  animation:
   logoRainbow 14s linear infinite,
   logoGlow 8s ease-in-out infinite alternate;
+}
+
+#sidebarLogo{
+ width:max-content;
+ font-size:32px;
+ font-weight:1000;
+ letter-spacing:-1.6px;
+ padding:5px 13px 40px;
+}
+
+.owner-text{
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:.5px;
 }
 
 @keyframes logoRainbow{
  0%{background-position:0% 50%}
  100%{background-position:400% 50%}
 }
-
 @keyframes logoGlow{
  from{filter:drop-shadow(0 0 2px #ff42bd55)}
  to{filter:drop-shadow(0 0 10px #36dfff88)}
@@ -107,7 +116,9 @@ body:after{
 /* SIDEBAR */
 .sidebar{
  position:fixed;
- left:0;top:0;bottom:105px;
+ left:0;
+ top:0;
+ bottom:105px;
  width:245px;
  background:rgba(13,17,14,.91);
  backdrop-filter:blur(24px);
@@ -160,7 +171,7 @@ body:after{
  font-size:11px;
 }
 
-/* MAIN */
+/* HAUPTBEREICH */
 .main{
  margin-left:245px;
  padding:27px 35px 140px;
@@ -200,24 +211,27 @@ body:after{
  width:100%;
  font-size:14px;
 }
+
+/* OWNER PROFIL */
 .profile{
  border:1px solid var(--border);
  background:#151a16;
- padding:8px 14px;
+ padding:8px 15px 8px 9px;
  border-radius:25px;
  display:flex;
  align-items:center;
- gap:10px;
+ gap:11px;
  font-size:13px;
  transition:.3s;
 }
 .profile:hover{
- border-color:var(--green);
+ border-color:#1ed76066;
  box-shadow:0 0 20px #1ed76022;
+ transform:translateY(-2px);
 }
 .profile-icon{
- width:29px;
- height:29px;
+ width:31px;
+ height:31px;
  border-radius:50%;
  display:grid;
  place-items:center;
@@ -320,7 +334,8 @@ body:after{
 .card:before{
  content:"";
  position:absolute;
- top:0;left:-120%;
+ top:0;
+ left:-120%;
  width:80%;
  height:100%;
  background:linear-gradient(90deg,transparent,#ffffff0b,transparent);
@@ -584,7 +599,7 @@ input[type=range]{cursor:pointer}
   font-size:29px;
   display:inline-block;
   background:linear-gradient(
-   90deg,#ff3030,#fff03b,#36dfff,#e94dff
+   90deg,#ff3030,#ff9a30,#fff03b,#36dfff,#e94dff
   );
   background-size:300% 100%;
   color:transparent;
@@ -650,6 +665,7 @@ input[type=range]{cursor:pointer}
 
 <body>
 
+<!-- SIDEBAR -->
 <aside class="sidebar">
 
  <div id="sidebarLogo">Raphify</div>
@@ -686,7 +702,9 @@ input[type=range]{cursor:pointer}
  </div>
 </aside>
 
+<!-- HAUPTBEREICH -->
 <main class="main">
+
  <header class="topbar">
   <div class="searchbox">
    <span>⌕</span>
@@ -697,13 +715,15 @@ input[type=range]{cursor:pointer}
 
   <div class="profile">
    <div class="profile-icon">R</div>
-   Raphify User
+   <span class="owner-text">Owner</span>
   </div>
  </header>
 
  <div id="content"></div>
+
 </main>
 
+<!-- PLAYER -->
 <div class="player">
 
  <div class="now">
@@ -751,6 +771,8 @@ input[type=range]{cursor:pointer}
 const audio=document.getElementById("audio");
 const fallback="https://placehold.co/400x400/17251b/1ed760?text=Raphify";
 
+/* DIE 16 SONGS BLEIBEN ERHALTEN */
+
 const songs=[
 {id:"song-01",title:"Midnight Dreams",artist:"Raphify Originals",cover:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
 {id:"song-02",title:"Electric Nights",artist:"Raphify Originals",cover:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
@@ -770,14 +792,22 @@ const songs=[
 {id:"song-16",title:"Forever Tonight",artist:"Raphify Originals",cover:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"}
 ];
 
+/* SPEICHERUNG */
+
 let favorites=JSON.parse(localStorage.getItem("raphifyFavorites")||"[]");
 let playlists=JSON.parse(localStorage.getItem("raphifyPlaylists")||"[]");
 let current=-1;
 let currentPage="home";
 
+/* HILFSFUNKTIONEN */
+
 function safe(v){
  return String(v||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
  }[c]));
 }
 
@@ -793,6 +823,8 @@ function setNav(id){
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(id)document.getElementById(id)?.classList.add("active");
 }
+
+/* SONGKARTEN */
 
 function songCard(song){
  return `
@@ -817,6 +849,8 @@ function renderSongs(list){
  return list.map(song=>songCard(song)).join("");
 }
 
+/* STARTSEITE */
+
 function home(){
  currentPage="home";
  setNav("nav-home");
@@ -839,6 +873,8 @@ function home(){
  <div class="grid">${renderSongs(songs)}</div>
  `;
 }
+
+/* MUSIKPLAYER */
 
 function playSong(id){
  const index=songs.findIndex(s=>s.id===id);
@@ -910,6 +946,8 @@ document.getElementById("volume").oninput=e=>{
 };
 audio.volume=.7;
 
+/* FAVORITEN */
+
 function favorite(id){
  if(favorites.includes(id)){
   favorites=favorites.filter(x=>x!==id);
@@ -953,11 +991,17 @@ function favoritesPage(){
  `;
 }
 
+/* PLAYLISTS */
+
 function createPlaylist(){
  const name=prompt("Wie soll deine Playlist heißen?");
  if(!name||!name.trim())return;
 
- playlists.push({id:Date.now(),name:name.trim(),tracks:[]});
+ playlists.push({
+  id:Date.now(),
+  name:name.trim(),
+  tracks:[]
+ });
 
  localStorage.setItem("raphifyPlaylists",JSON.stringify(playlists));
  toast("Playlist erstellt!");
@@ -1026,6 +1070,8 @@ function openPlaylist(id){
  `;
 }
 
+/* SUCHE */
+
 function focusSearch(){
  setNav("nav-search");
  document.getElementById("search").focus();
@@ -1055,6 +1101,7 @@ function searchMusic(){
  `;
 }
 
+/* START */
 home();
 
 </script>
