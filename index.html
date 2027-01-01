@@ -90,8 +90,8 @@ body:after{
  -webkit-background-clip:text !important;
  background-clip:text !important;
  animation:
-  logoRainbow 3s linear infinite,
-  logoGlow 2s ease-in-out infinite alternate;
+  logoRainbow 8s linear infinite,
+  logoGlow 5s ease-in-out infinite alternate;
 }
 @keyframes logoRainbow{
  0%{background-position:0% 50%}
@@ -99,7 +99,7 @@ body:after{
 }
 @keyframes logoGlow{
  from{filter:drop-shadow(0 0 2px #ff42bd55)}
- to{filter:drop-shadow(0 0 13px #36dfff99)}
+ to{filter:drop-shadow(0 0 10px #36dfff88)}
 }
 
 /* SIDEBAR */
@@ -587,7 +587,7 @@ input[type=range]{cursor:pointer}
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
-  animation:logoRainbow 3s linear infinite;
+  animation:logoRainbow 8s linear infinite;
  }
  .nav-title,.sidebar-bottom{display:none}
  .nav button{
@@ -649,7 +649,6 @@ input[type=range]{cursor:pointer}
 <!-- SIDEBAR -->
 <aside class="sidebar">
 
- <!-- DAS GANZE WORT IST ANIMIERT -->
  <div id="sidebarLogo">Raphify</div>
 
  <div class="nav">
@@ -725,8 +724,10 @@ input[type=range]{cursor:pointer}
  <div class="player-center">
   <div class="controls">
    <button onclick="previous()">⏮</button>
+
    <button class="main-play" id="playButton"
     onclick="togglePlay()">▶</button>
+
    <button onclick="next()">⏭</button>
   </div>
 
@@ -739,6 +740,7 @@ input[type=range]{cursor:pointer}
 
  <div class="player-right">
   <span>🔊</span>
+
   <input id="volume" type="range"
    min="0" max="1" step=".01" value=".7">
  </div>
@@ -753,7 +755,7 @@ input[type=range]{cursor:pointer}
 const audio=document.getElementById("audio");
 const fallback="https://placehold.co/400x400/17251b/1ed760?text=Raphify";
 
-/* DIE 16 SONGS BLEIBEN ERHALTEN */
+/* DIE 16 SONGS */
 
 const songs=[
 {id:"song-01",title:"Midnight Dreams",artist:"Raphify Originals",cover:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
@@ -791,11 +793,11 @@ let currentPage="home";
 
 function safe(v){
  return String(v||"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
  }[c]));
 }
 
@@ -803,7 +805,9 @@ function toast(message){
  const t=document.getElementById("toast");
  t.textContent=message;
  t.classList.add("show");
+
  clearTimeout(window.toastTimer);
+
  window.toastTimer=setTimeout(
   ()=>t.classList.remove("show"),2200
  );
@@ -822,6 +826,7 @@ function songCard(song){
  return `
  <article class="card">
   <div class="card-image">
+
    <img src="${song.cover}" loading="lazy"
     onerror="this.src='${fallback}'" alt="Cover">
 
@@ -856,9 +861,14 @@ function home(){
 
  document.getElementById("content").innerHTML=`
  <section class="hero">
-  <div class="hero-label">WELCOME TO YOUR MUSIC UNIVERSE</div>
 
-  <h1>Feel the <span style="color:#1ed760">Music.</span></h1>
+  <div class="hero-label">
+   WELCOME TO YOUR MUSIC UNIVERSE
+  </div>
+
+  <h1>
+   Feel the <span style="color:#1ed760">Music.</span>
+  </h1>
 
   <p>
    Deine Musik. Deine Welt.<br>
@@ -868,6 +878,7 @@ function home(){
   <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
    Musik entdecken →
   </button>
+
  </section>
 
  <div class="section-head" id="music">
